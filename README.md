@@ -154,16 +154,17 @@ changes are pushed to `master`. In the repository settings, enable **Pages** and
 select **GitHub Actions** as the build and deployment source. The site will be
 available at `https://cine06.github.io/banking/`.
 
-The frontend calls the Render API at `https://banking-system-vtxx.onrender.com`.
-The backend must be running and its CORS configuration must allow
-`https://cine06.github.io`. GitHub Pages keeps the static interface available
-when the backend is down, but banking operations still require the API and
-database to be available.
+Share `https://cine06.github.io/banking/` as the entry link. Pages checks the
+Render health endpoint and redirects to the Render app when its database is
+available. If Render does not respond or its database is unavailable, Pages
+keeps the static frontend open and shows a notice. Refresh the Pages site to
+retry. Banking operations still require the API and database to be available.
 
 To redirect visitors opening the Render service root to the Pages site, set
 `FRONTEND_URL` to `https://cine06.github.io/banking/` in the Render service's
 environment variables and redeploy. This redirect works only while the Render
-service is responding; it cannot provide failover during a Render outage.
+service is responding; the Pages entry link is the fallback when Render is
+unavailable.
 
 ## Contributing
 
