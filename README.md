@@ -160,6 +160,11 @@ The backend must be running and its CORS configuration must allow
 when the backend is down, but banking operations still require the API and
 database to be available.
 
+To redirect visitors opening the Render service root to the Pages site, set
+`FRONTEND_URL` to `https://cine06.github.io/banking/` in the Render service's
+environment variables and redeploy. This redirect works only while the Render
+service is responding; it cannot provide failover during a Render outage.
+
 ## Contributing
 
 1. Fork the repository
