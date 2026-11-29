@@ -1,6 +1,6 @@
 // Main application entry point - coordinates all modules and manages state
 import { $, $$ } from './modules/utils/dom.js';
-import { API_BASE, initApi } from './modules/api.js';
+import { initApi } from './modules/api.js';
 import { initUi } from './modules/ui.js';
 import { initAuth } from './modules/auth.js';
 import { initDashboard } from './modules/dashboard.js';
@@ -35,41 +35,8 @@ let dashboard = null;
 let financial = null;
 let events = null;
 
-const isGitHubPages = window.location.hostname === 'cine06.github.io';
-
-async function isRenderAvailable() {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
-
-  try {
-    const response = await fetch(`${API_BASE}/api/health`, {
-      cache: 'no-store',
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      console.warn(`Render health check returned ${response.status}; keeping the Pages fallback.`);
-      return false;
-    }
-
-    return true;
-  } catch (error) {
-    console.info('Render did not respond; keeping the Pages fallback.', error);
-    return false;
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
-
 // Initialize application
 async function init() {
-  if (isGitHubPages) {
-    if (await isRenderAvailable()) {
-      window.location.replace(`${API_BASE}/index.html`);
-      return;
-    }
-  }
-
   // Load templates first
   await loadTemplates();
 
@@ -155,14 +122,6 @@ async function init() {
     }
   } else {
     ui.showView('landing');
-  }
-
-  if (isGitHubPages) {
-    ui.showToast(
-      'error',
-      'Using the fallback site',
-      'Render or its database is unavailable. Banking actions may not work yet. Refresh to check again.'
-    );
   }
 }
 

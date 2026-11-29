@@ -64,4 +64,4 @@ function initApi(state) {
   };
 }
 
-export { initApi, API_BASE };
+export { initApi };
