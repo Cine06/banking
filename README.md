@@ -147,6 +147,19 @@ Run the test suite:
 mvn test
 ```
 
+## Deploying the frontend to GitHub Pages
+
+The GitHub Actions workflow deploys `src/main/resources/static` to Pages whenever
+changes are pushed to `master`. In the repository settings, enable **Pages** and
+select **GitHub Actions** as the build and deployment source. The site will be
+available at `https://cine06.github.io/banking/`.
+
+The frontend calls the Render API at `https://banking-system-vtxx.onrender.com`.
+The backend must be running and its CORS configuration must allow
+`https://cine06.github.io`. GitHub Pages keeps the static interface available
+when the backend is down, but banking operations still require the API and
+database to be available.
+
 ## Contributing
 
 1. Fork the repository

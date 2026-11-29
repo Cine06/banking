@@ -2,7 +2,9 @@
 import { $, $$ } from './utils/dom.js';
 
 // API base URL and endpoints
-const API_BASE = '';
+const API_BASE = window.location.hostname === 'cine06.github.io'
+  ? 'https://banking-system-vtxx.onrender.com'
+  : '';
 const ENDPOINTS = {
   register: `${API_BASE}/api/auth/register`,
   login: `${API_BASE}/api/auth/login`,
