@@ -151,10 +151,13 @@ mvn test
 
 The GitHub Actions workflow deploys `src/main/resources/static` to Pages whenever
 changes are pushed to `master`. In the repository settings, enable **Pages** and
-select **GitHub Actions** as the build and deployment source. The site will be
-available at `https://cine06.github.io/banking/`.
+select **GitHub Actions** as the build and deployment source. The frontend is
+available at [Nevaeh — Simple, Secure, and Easy Banking](https://cine06.github.io/banking/).
 
-The frontend calls the Render API at `https://banking-system-vtxx.onrender.com`.
+Use the GitHub Pages URL as the frontend. The Render service at
+[banking-system-vtxx.onrender.com](https://banking-system-vtxx.onrender.com/) is
+the backend API, not a frontend fallback; it may show an application-loading
+page while waking up.
 The backend must be running and its CORS configuration must allow
 `https://cine06.github.io`. GitHub Pages keeps the static interface available
 when the backend is down, but banking operations still require the API and
